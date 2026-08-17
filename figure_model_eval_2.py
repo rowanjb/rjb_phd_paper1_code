@@ -219,7 +219,7 @@ def plot_model_evaluation_time_series():
     add_title(ax4, '(d) 125 m sensor')
     add_title(ax5, '(e) 220 m sensor')
     add_title(ax6, '(f) 220 m sensor')
-    add_title(ax7, '(g) Normalised mean RMSE (all sensors)')
+    add_title(ax7, '(g) Mean normalised RMSE (all sensors)')
 
     plt.suptitle("Model-observation differences", fontsize=8)
     plt.subplots_adjust(

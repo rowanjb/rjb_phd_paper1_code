@@ -51,10 +51,10 @@ def calc_hf(ds):
 
     # Next we want to calculate the cumsum heat flux
     # a = ds['rA'].where(get_lead_shape(S1) > 0).sum(['XC', 'YC']).values
-    a = ds['rA'].sum(['XC', 'YC']).values  # Area
+    # a = ds['rA'].sum(['XC', 'YC']).values  # Area
     seconds = elapsed.astype('timedelta64[s]').astype(int)
-    hf = np.cumsum(da[::-1])/(seconds)*(-1)  # Units become W / m**2
-    # Not we don't divide by area because we want to be able to compare
+    hf = np.cumsum(da[::-1])/(seconds)*(-1)
+    # Note we don't divide by area because we want to be able to compare
     # runs with (eg) different domains but same lead width/forcing.
 
     return hf/1e6  # Convert units to MJ
@@ -253,11 +253,11 @@ def results():
     for ax in [ax1, ax2, ax3, ax4, ax5, ax6, ax7]:
         ax.set_xticklabels([])
     for ax in [ax8, ax9, ax10, ax11]:
-        ax.set_xlabel('TJ m$^{-1}$', fontsize=8)
+        ax.set_xlabel('MW', fontsize=8)
     for ax in [ax1, ax5, ax9]:
         ax.set_yticklabels(['396 m', '220 m', '125 m', '50 m', '0 m'])
 
-    plt.suptitle("Parameter dependence of mean vertical heat flux",
+    plt.suptitle("Sensitivity analysis of vertical heat flux",
                  y=0.95, fontsize=8)
 
     plt.subplots_adjust(

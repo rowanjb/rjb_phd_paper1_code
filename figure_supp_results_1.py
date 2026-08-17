@@ -249,7 +249,7 @@ def results():
     for ax in [ax1, ax5, ax9]:
         ax.set_yticklabels(['396 m', '220 m', '125 m', '50 m', '0 m'])
 
-    plt.suptitle("Parameter dependence of mean vertical heat anomaly",
+    plt.suptitle("Sensitivity analysis of vertical heat anomaly",
                  y=0.95, fontsize=8)
 
     plt.subplots_adjust(

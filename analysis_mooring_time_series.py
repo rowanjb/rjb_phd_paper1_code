@@ -11,6 +11,7 @@ import numpy as np
 import gsw
 from datetime import datetime, timedelta
 import scipy.io as spio
+from scipy.signal import savgol_filter
 
 
 def resample_mooring_data(inmat, jul):
@@ -217,8 +218,43 @@ def append_gsw_vars(ds, pref: float = 0):
     return ds
 
 
+def calc_salt_lag(ds):
+    """One-off function to calculate the lag between the 125 m and 220 m
+    salinity signals in mid-September, 2021."""
+
+    # First we define the dataarrays
+    da125 = ds['SA'].sel(depth=-125)
+    da220 = ds['SA'].sel(depth=-220)
+
+    # We derive and filter the data exactly as in the mooring figure
+    # from the paper
+    def savgol(da, deriv=1, window=36, po=3, delta=2/24):
+        da_filtered = savgol_filter(
+            da.values, window_length=window, polyorder=po, deriv=deriv,
+            delta=delta)
+        new_da = xr.DataArray(da_filtered, {'time': da['time']})
+        return new_da
+    da125 = savgol(da125).sel(
+        time=slice("2021-09-12T00:00:00", "2021-09-14T00:00:00"))
+    da220 = savgol(da220).sel(
+        time=slice("2021-09-12T00:00:00", "2021-09-14T00:00:00"))
+
+    # Find the peak index in each signal and calculate the lag
+    # (Courtesy of ChatGPT)
+    peak125_idx = da125.argmax(dim="time")
+    peak220_idx = da220.argmax(dim="time")
+    peak125_time = da125.time.isel(time=peak125_idx)
+    peak220_time = da220.time.isel(time=peak220_idx)
+    lag = (peak220_time - peak125_time) / np.timedelta64(1, "h")
+
+    print("125 m peak:", peak125_time.values)
+    print("220 m peak:", peak220_time.values)
+    print("Lag:", lag.item(), "hours")
+
+
 if __name__ == "__main__":
     # Some example usage:
     ds = open_mooring_data()
     ds = correct_mooring_salinities(ds)
     ds = append_gsw_vars(ds)
+    calc_salt_lag(ds)
