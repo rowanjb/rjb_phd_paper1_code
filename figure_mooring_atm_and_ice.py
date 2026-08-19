@@ -173,6 +173,13 @@ def plot_mooring_atm_and_ice():
     wind_plot.plot(ax=ax2, c='k', zorder=100, lw=1)
     da_si.plot(ax=ax7, c='k', zorder=100, lw=1)
 
+    # Uncommet to verify local mins and maxes
+    print(wind_plot.sel(
+        valid_time=slice("2021-09-09", "2021-09-11")).to_numpy())
+    print(wind_plot.sel(
+        valid_time=slice("2021-09-09", "2021-09-11"))['valid_time'].to_numpy())
+    quit()
+
     # Control spines
     for ax in [ax1, ax2, ax7]:
         ax.spines['top'].set_visible(False)

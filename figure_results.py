@@ -35,11 +35,11 @@ def results(runid, z_ent, tb):
     # Filepaths
     fp = '../../../work/projects/p_so-clim/GCM_data/RowanMITgcm/'
     sims = [
-        'mrb_121', 'mrb_121_1', 'mrb_120_1', 'mrb_122_1', 'mrb_123_1',
-        'mrb_124_1', 'mrb_125_1', 'mrb_126_1', 'mrb_129', 'mrb_130',
-        'mrb_131', 'mrb_132', 'mrb_133', 'mrb_134', 'mrb_135',
-        'mrb_136', 'mrb_137', 'mrb_138', 'mrb_139', 'mrb_140',
-        'mrb_141', 'mrb_142', 'mrb_143', 'mrb_144']
+        "mrb_121_3", "mrb_121_2", "mrb_121_1", "mrb_120_1", "mrb_132",   "mrb_122_1",
+        "mrb_130",   "mrb_139",   "mrb_123_1", "mrb_125_1", "mrb_124_1", "mrb_134",
+        "mrb_126_1", "mrb_133",   "mrb_129",   "mrb_131",   "mrb_135",   "mrb_136",
+        "mrb_137",   "mrb_138",   "mrb_140_2", "mrb_146",   "mrb_141",   "mrb_142",
+        "mrb_143",   "mrb_144"]
     fps = [fp + sim for sim in sims]
 
     # Initialise the plot
@@ -210,6 +210,7 @@ def results(runid, z_ent, tb):
     ax5.set_ylabel('')
     ax5.set_xlabel('')
     ax5.set_title('')
+    ax5.set_ylim(-130, 370)
     ax5.grid()
     ax5.tick_params(axis='both', labelsize=8)
     ax5.set_xticks([12, 24, 36, 48, 60])
@@ -232,12 +233,14 @@ def results(runid, z_ent, tb):
     # Add maximum heat flux
     maxes = hf.max()
     maxes_np = [maxes[i].to_numpy() for i in list(maxes.keys())]
-    p = abs(min([maxes[runid].to_numpy() - i for i in maxes_np]))
-    m = abs(max([maxes[runid].to_numpy() - i for i in maxes_np]))
+    maxes_diffs = [i - maxes[runid].to_numpy() for i in maxes_np]
+    p = abs(min(maxes_diffs))
+    m = abs(max(maxes_diffs))
+
     ax4.text(
         0.01, 0.3,
         (r"$HF_{max}=$"+"\n"+str(np.round(maxes[runid].to_numpy(), 1)) +
-         r"$^{+"+str(int(np.round(p, 0)))+r"}_{-"+str(int(np.round(m, 0))) +
+         r"$^{+"+str(int(np.round(m, 0)))+r"}_{-"+str(int(np.round(p, 0))) +
          r"}$"+"\n"+"W m$^{-2}$"),
         transform=ax4.transAxes, fontsize=8, color='k')
 
@@ -259,4 +262,4 @@ def results(runid, z_ent, tb):
 
 
 if __name__ == "__main__":
-    results('mrb_121', -108.5, 112.8)
+    results('mrb_121_3', -108.5, 112.8)
