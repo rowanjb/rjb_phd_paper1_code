@@ -58,7 +58,7 @@ def return_cell_thicknesses(x1, x2, fx2, A, B, C):
     z = [A*np.exp(B*id)+C for id in ids]
     # thicknesses calculated with np.diff and rounded to be integers.
     # Prepend=0 ensures another cell at start to that len is correct
-    dz = [int(np.round(dz_float)) for dz_float in np.diff(z, prepend=0)]
+    dz = [float(np.round(dz_float, 4)) for dz_float in np.diff(z, prepend=0)]
     # Seeing how far off we are from the target fx2 after rounding and
     # converting to ints
     dfx2 = np.sum(dz) - fx2

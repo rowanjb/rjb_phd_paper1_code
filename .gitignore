@@ -10,3 +10,4 @@ __pycache__/
 *.bin
 
 old_figs_and_scripts/*
+binaries_v2/*

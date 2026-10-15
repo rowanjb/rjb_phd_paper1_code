@@ -40,7 +40,7 @@ def resample_mooring_data(inmat, jul):
         )
 
         # If a non-empty list (sometimes data is missing)
-        if len(inmat[sensor_id]) > 0:
+        if len(inmat[sensor_id]) > 1:
             var_data = [i[0] for i in inmat[sensor_id]]
         else:
             var_data = [np.nan for i in dates]
@@ -252,8 +252,60 @@ def calc_salt_lag(ds):
     print("Lag:", lag.item(), "hours")
 
 
+def open_mooring_data_correctedSept2026():
+    """Opens the mooring .mat file from Markus containing corrected
+    and post-processed/despiked data."""
+
+    print("Beginning to open the Sept 2026 post-processed mooring data")
+
+    # Open file path (saved in txt to avoid publishing to GitHub)
+    # [0] accesses the first line, and [:-1] removes the newline tag
+    with open('../filepaths/mooring_filepath') as f:
+        dirpath = f.readlines()[0][:-1]
+
+    # Creating the full filepaths to the .mat files
+    filepath = dirpath + '/CTD/Mooring/BGC_SBE_update23Sep2026.mat'
+    mat = spio.loadmat(filepath)['SBE']
+
+    # Extracting the needed data from the main .mat file
+    # Note 'P' is missing data at all but the -50 and -125 sensors
+    jul = mat['jul'][0]
+    T, S, P = mat['Tdespike'][0], mat['Sdespike'][0], mat['P'][0]
+
+    # Resample to get everything onto an even time "grid" with datetime coords
+    T_resampled = resample_mooring_data(T, jul)
+    S_resampled = resample_mooring_data(S, jul)
+    P_resampled = resample_mooring_data(P, jul)
+
+    # Save it all into an xarray dataset
+    ds = xr.Dataset(
+        data_vars=dict(
+            T=(["time", "depth"], T_resampled.to_numpy()),
+            S=(["time", "depth"], S_resampled.to_numpy()),
+            P=(["time", "depth"], P_resampled.to_numpy()),
+        ),
+        coords=dict(
+            time=T_resampled.index.to_numpy(),
+            depth=[-50, -90, -125, -170, -220, -250],
+        ),
+        attrs=dict(description="Mooring data"),
+    )
+
+    # The 50 m sensor only has 2-hourly data, so I'm cutting it down here;
+    # basically just removing some nans
+    ds = ds.isel(time=slice(0, -1, 2))
+
+    print("Mooring data opened")
+    return ds
+
+
 if __name__ == "__main__":
     # Some example usage:
+    ds = open_mooring_data_correctedSept2026()
+    ds = append_gsw_vars(ds)
+    calc_salt_lag(ds)
+
+    # For WOA-corrected salinities
     ds = open_mooring_data()
     ds = correct_mooring_salinities(ds)
     ds = append_gsw_vars(ds)

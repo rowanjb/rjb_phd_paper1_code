@@ -70,8 +70,8 @@ def plot_model_evaluation_hov(fp, dt, XC, YC):
     ds = add_24h_mean_prof(ds, start)
 
     # Open the mooring data for comparison
-    moords = mtsa.open_mooring_data()
-    moords = mtsa.correct_mooring_salinities(moords)
+    moords = mtsa.open_mooring_data_correctedSept2026()#open_mooring_data()
+    #moords = mtsa.correct_mooring_salinities(moords)
     moords = mtsa.append_gsw_vars(moords)
     elapsed_dts = slice(start-timedelta(hours=24), start+timedelta(hours=36))
     moords = moords.sel(time=elapsed_dts)
@@ -123,9 +123,14 @@ def plot_model_evaluation_hov(fp, dt, XC, YC):
     def plot_hov(ds, var, ax, norm, cm, start):
         d = [-50, -125, -220]
         for a in ax:
-            p = ds[var].sel(Z=d, method='nearest').plot.contourf(
-                x='time', y='Z', ax=a, levels=20, norm=norm, cmap=cm,
-                add_colorbar=False)
+            if ax in [ax3]:
+                p = ds[var].plot.contourf(
+                    x='time', y='Z', ax=a, levels=20, norm=norm, cmap=cm,
+                    add_colorbar=False)
+            else:
+                p = ds[var].sel(Z=d, method='nearest').plot.contourf(
+                    x='time', y='Z', ax=a, levels=20, norm=norm, cmap=cm,
+                    add_colorbar=False)
             #ds[var].sel(Z=d, method='nearest').plot.contour(
             #    x='time', y='Z', ax=a, levels=20, norm=norm, colors='k',
             #    linewidths=0.5, linestyles='solid')

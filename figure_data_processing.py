@@ -17,7 +17,7 @@ import analysis_mooring_time_series as mtsa
 def open_mooring_profiles_data():
     """
     This is a bit of a 'brittle' function dedicated to simply
-    opening the CTD casts taken during the mooring launch/pickup,
+    opening the CTD casts taken during the mooring Deployment/pickup,
     which we use in an extended/supplementary figure.
     """
 
@@ -204,19 +204,19 @@ def plot_data_processing(casts_ds):
     fig.set_figheight(9*cm)
 
     # Plot the casts
-    launch_time = np.datetime64("2021-03-24T06:24:22.000000000")
+    Deployment_time = np.datetime64("2021-03-24T06:24:22.000000000")
     recovery_time = np.datetime64("2022-04-07T13:56:43.000000000")
-    launch_time_dt_obj = launch_time.astype('M8[ms]').tolist()
+    Deployment_time_dt_obj = Deployment_time.astype('M8[ms]').tolist()
     recovery_time_dt_obj = recovery_time.astype('M8[ms]').tolist()
-    launch_time_dt_obj_formatted_str = launch_time_dt_obj.strftime(
+    Deployment_time_dt_obj_formatted_str = Deployment_time_dt_obj.strftime(
         "%d %b %Y %H:%M")
     recovery_time_dt_obj_formatted_str = recovery_time_dt_obj.strftime(
         "%d %b %Y %H:%M")
-    print("The launch cast was: " + launch_time_dt_obj_formatted_str)
+    print("The Deployment cast was: " + Deployment_time_dt_obj_formatted_str)
     print("The recovery cast was: " + recovery_time_dt_obj_formatted_str)
-    launch_S = casts_ds['S'].sel(datetime=launch_time)
-    launch_S.plot(
-        y='z', ax=ax1, c='k', label="Launch\ncast")
+    Deployment_S = casts_ds['S'].sel(datetime=Deployment_time)
+    Deployment_S.plot(
+        y='z', ax=ax1, c='k', label="Deployment\ncast")
     recovery_S = casts_ds['S'].sel(datetime=recovery_time)
     recovery_S.plot(
         y='z', ax=ax2, c='k', label="Recovery\ncast")
@@ -232,37 +232,37 @@ def plot_data_processing(casts_ds):
     print(start_formatted_str)
     print("The mooring data is the mean for 24 hours before: ")
     print(end_formatted_str)
-    uncorrected_S_launch = ds_uncorrected.sel(
+    uncorrected_S_Deployment = ds_uncorrected.sel(
         depth=[-50, -125, -220],
         time=slice(start_time, start_time + np.timedelta64(1, "D"))
         ).mean("time")
-    uncorrected_S_launch.plot.scatter(
-        x='S', y='depth', ax=ax1, c='w', s=12, zorder=100, edgecolors='black',
-        label="Uncorrected\nfirst 24 hrs")
+    uncorrected_S_Deployment.plot.scatter(
+        x='S', y='depth', ax=ax1, c='r', s=12, zorder=100, edgecolors='r',
+        label="Mooring\nunprocessed")
     uncorrected_S_recovery = ds_uncorrected.sel(
         depth=[-50, -125, -220],
         time=slice(end_time - np.timedelta64(1, "D"), end_time)
         ).mean("time")
     uncorrected_S_recovery.plot.scatter(
-        x='S', y='depth', ax=ax2, c='w', s=12, zorder=100, edgecolors='black',
-        label="Uncorrected\nfinal 24 hrs")
+        x='S', y='depth', ax=ax2, c='r', s=12, zorder=100, edgecolors='r',
+        label="Mooring\nunprocessed")
 
     # Plot the corrected salinities
     ds_corrected = mtsa.correct_mooring_salinities(ds_uncorrected)
-    corrected_S_launch = ds_corrected.sel(
+    corrected_S_Deployment = ds_corrected.sel(
         depth=[-50, -125, -220],
         time=slice(start_time, start_time + np.timedelta64(1, "D"))
         ).mean("time")
-    corrected_S_launch.plot.scatter(
-        x='S', y='depth', ax=ax1, c='w', s=20, marker='X', zorder=100,
-        edgecolors='black', label="Corrected\nfirst 24 hrs")
+    corrected_S_Deployment.plot.scatter(
+        x='S', y='depth', ax=ax1, c='b', s=20, marker='X', zorder=100,
+        edgecolors='b', label="Mooring\nprocessed")
     corrected_S_recovery = ds_corrected.sel(
         depth=[-50, -125, -220],
         time=slice(end_time - np.timedelta64(1, "D"), end_time)
         ).mean("time")
     corrected_S_recovery.plot.scatter(
-        x='S', y='depth', ax=ax2, c='w', s=20, marker='X', zorder=100,
-        edgecolors='black', label="Corrected\nfinal 24 hrs")
+        x='S', y='depth', ax=ax2, c='b', s=20, marker='X', zorder=100,
+        edgecolors='b', label="Mooring\nprocessed")
 
     # Handling formatting etc.
     axes = [ax1, ax2]
@@ -281,14 +281,14 @@ def plot_data_processing(casts_ds):
     # Legends
     ax1.legend(
         loc='lower left', fontsize=8, frameon=False,
-        handletextpad=0.5, labelspacing=0.5)
+        handletextpad=0.5, labelspacing=0.5, handlelength=1)
     ax2.legend(
         loc='lower left', fontsize=8, frameon=False,
-        handletextpad=0.5, labelspacing=0.5)
+        handletextpad=0.5, labelspacing=0.5, handlelength=1)
 
     # Titles
-    ax1.set_title("(a) Launch", size=8)
-    ax2.set_title("(b) Recovery", size=8)
+    ax1.set_title("(a) Deployment\nlate March 2021", size=8)
+    ax2.set_title("(b) Recovery\nearly April 2022", size=8)
 
     # Save
     plt.subplots_adjust(

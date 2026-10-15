@@ -96,7 +96,7 @@ def plot_mooring(ds):
     da = ds['SA'].sel(depth=[-50, -125, -220])
     p2a = plotter(da, ax2, S_norm, S_cmap)
     spec_line(da, ax2, S_min, minmax=True)
-    spec_line(da, ax2, 34.65)
+    spec_line(da, ax2, 34.67)
     spec_line(da, ax2, S_max, minmax=True)
     ax2.set_xlim(dates)
 

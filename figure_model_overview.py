@@ -20,7 +20,7 @@ def plot_model_overview():
     # Aspects of formatting etc here were helped by ChatGPT and Google AI
 
     # Model run we're working with
-    fp = "../../../work/projects/p_so-clim/GCM_data/RowanMITgcm/mrb_121"
+    fp = "../../../work/projects/p_so-clim/GCM_data/RowanMITgcm/mrb_121_3"
 
     # IPCC-adjacent formatting according to ChatGPT
     mpl.rcParams.update({
@@ -53,17 +53,17 @@ def plot_model_overview():
         ['a2', 'a2', 'a2', 'a2', 'a2',  '.', 'a3', 'a3', 'a4', 'a4', 'a5', 'a5'],
         ['a2', 'a2', 'a2', 'a2', 'a2',  '.', 'a3', 'a3', 'a4', 'a4', 'a5', 'a5'],
         [ '.',  '.',  '.',  '.',  '.',  '.',  '.',  '.',  '.',  '.',  '.',  '.'],
-        ['aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa',  '.',  '.',  '.',  '.'],
-        ['aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa',  '.',  '.', 'a7', 'a7'],
-        ['a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'ab',  '.', 'a7', 'a7'],
-        ['a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'ab',  '.', 'a7', 'a7'],
-        ['a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'ab',  '.', 'a7', 'a7'],
-        ['a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'ab',  '.', 'a7', 'a7'],
-        ['a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'ab',  '.', 'a7', 'a7'],
-        ['a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'ab',  '.',  '.',  '.']]
+        ['.',  'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa',  '.',  '.',  '.'],
+        ['.',  'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa', 'aa',  '.',  '.',  '.'],
+        ['.',  'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'ab',  '.',  '.'],
+        ['.',  'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'ab',  '.',  '.'],
+        ['.',  'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'ab',  '.',  '.'],
+        ['.',  'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'ab',  '.',  '.'],
+        ['.',  'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'ab',  '.',  '.'],
+        ['.',  'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'a6', 'ab',  '.',  '.']]
     fig, ad = plt.subplot_mosaic(layout)
     ax1, ax2, ax3, ax4 = ad['a1'], ad['a2'], ad['a3'], ad['a4']
-    ax5, ax6, ax7 = ad['a5'], ad['a6'], ad['a7']
+    ax5, ax6 = ad['a5'], ad['a6']
     axa, axb = ad['aa'], ad['ab']
     fig.set_figwidth(18*cm)
     fig.set_figheight(14*cm)
@@ -141,14 +141,14 @@ def plot_model_overview():
     ax4.set_xlim([34.58, 34.99])
     ax5.set_xlim([27.74, 27.85])
 
-    # Plot the vertical resolution
-    drf = ds['drF']
-    ax7.plot(drf, np.arange(0, len(drf)), c='k')
-    ax7.invert_yaxis()
-    ax7.spines['right'].set_visible(False)
-    ax7.spines['top'].set_visible(False)
-    ax7.set_ylabel("Vertical level", fontsize=8)
-    ax7.grid()
+    ## Plot the vertical resolution
+    #drf = ds['drF']
+    #ax7.plot(drf, np.arange(0, len(drf)), c='k')
+    #ax7.invert_yaxis()
+    #ax7.spines['right'].set_visible(False)
+    #ax7.spines['top'].set_visible(False)
+    #ax7.set_ylabel("Vertical level", fontsize=8)
+    #ax7.grid()
 
     # Plot the "primary" slice of the field and the colourbar
     da = ds['S'].isel(time=3)
@@ -239,17 +239,17 @@ def plot_model_overview():
         transform=ax5.transAxes,
         fontsize=8, bbox=bb)
     ax5.set_xlabel(r"kg$^{-1}$ m$^{-3}$", fontsize=8)
-    ax7.set_title("", fontsize=8)
-    ax7.text(
-        0.5, 0.9, "(g) Vertical\nresolution",
-        va='center', ha='center',
-        rotation='horizontal',
-        transform=ax7.transAxes,
-        fontsize=8, bbox=bb)
+    #ax7.set_title("", fontsize=8)
+    #ax7.text(
+    #    0.5, 0.9, "(g) Vertical\nresolution",
+    #    va='center', ha='center',
+    #    rotation='horizontal',
+    #    transform=ax7.transAxes,
+    #    fontsize=8, bbox=bb)
     ax6.set_title("", fontsize=8)
 
     # Some basic formatting for all axes
-    axes = [ax1, ax2, ax3, ax4, ax5, ax6, ax7, axa, axb]
+    axes = [ax1, ax2, ax3, ax4, ax5, ax6, axa, axb]  #ax7
     for ax in axes:
         ax.tick_params(axis='both', labelsize=8)
 

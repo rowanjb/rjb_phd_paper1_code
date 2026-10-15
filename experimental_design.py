@@ -105,7 +105,6 @@ def run_ctc(Nr=99):
     min_slope = 1  # i.e., with >1, then cell #2 is a bit thicker than #1
     A, B, C, _, _ = ctc.find_parameters(x1, x2, fx1, bottom, min_slope)
     dzs = ctc.return_cell_thicknesses(x1, x2, bottom, A, B, C)
-    # print(dzs)
     depths = np.cumsum(dzs).astype(float)
     for i, n in enumerate(dzs):  # Getting cell centres
         depths[i] = depths[i] - (n/2)
@@ -122,8 +121,8 @@ def initial_profiles(ds, Nx, Ny, Nr, dr):
         Saves input binary for MITgcm"""
 
     # Consider that we only have 3 data points: 1 in the ML, 1 beneath
-    # the pycnocline, and 1 either just above, within, or just below the
-    # pycnocline. The basic stratification is to have a homogenised ML,
+    # the pycnocline, and 1 either just within the pycnocline.
+    # The basic stratification is to have a homogenised ML,
     # a 'cline with two slopes, and then a homogenised sub-surface. (If
     # we say that there is only 1 slope, our constraints from the mooring
     # end up yielding instabilities)
@@ -444,105 +443,12 @@ def plot_initial_conditions(Nx, Ny, Nr, dr, lead_width, i, stefan_coeff,
     plt.savefig("binary_overview_"+i+".png")
 
 
-def science_week_forcing(ds, Nx, Ny, Nr, dr, lead_width, i, stefan_coeff):
-    """Deleteable"""
-
-    cm = 1/2.54  # Inches to centimeters
-    layout = [
-        ['a1', 'a1', 'a1', 'a1', '.', 'a2', 'a2', 'a2', 'a2', '.', 'a3', 'a3', 'a4', 'a4', 'a5', 'a5'],
-        ['a1', 'a1', 'a1', 'a1', '.', 'a2', 'a2', 'a2', 'a2', '.', 'a3', 'a3', 'a4', 'a4', 'a5', 'a5'],]
-    fig, ad = plt.subplot_mosaic(layout)
-    ax1, ax2, ax3 = ad['a1'], ad['a2'], ad['a3']
-    ax4, ax5 = ad['a4'], ad['a5']
-    fig.set_figwidth(22*cm)
-    fig.set_figheight(5*cm)
-
-    # Q forcing
-    fp = "bin_forc_Q_36x"+str(Nx)+"x"+str(Ny)+"_"+str(lead_width)+"m_lead.bin"
-    Q = xmitgcm.utils.read_raw_data(
-        fp, shape=(36, Nx, Ny), dtype=np.dtype('>f4'))
-    ax1.plot(Q[:, int(Nx/2), int(Ny/2)], c='k')
-    ax1.set_title("Heat flux, $q_{out}$\n($W$ $m^{-2}$)", fontsize=12)
-    ax1.set_ylabel("")
-    ax1.set_xlabel("")
-
-    # S forcing
-    fp = ("bin_forc_SA_36x"+str(Nx)+"x"+str(Ny)+"_"+str(lead_width) +
-          "m_lead_"+str(stefan_coeff)[2:]+".bin")
-    Sf = xmitgcm.utils.read_raw_data(
-        fp, shape=(36, Nx, Ny), dtype=np.dtype('>f4'))
-    ax2.plot(Sf[:, int(Nx/2), int(Ny/2)], c='k')
-    ax2.set_title("Salt flux, $s_{in}$\n($g$ $m^{-2}$ $s^{-1}$)", fontsize=12)
-    ax2.set_ylabel("")
-    ax2.set_xlabel("")
-
-    # Potential temperature
-    fp = "bin_init_pt_"+str(Nx)+"x"+str(Ny)+"x"+str(Nr)+'_'+str(dr)+".bin"
-    pt = xmitgcm.utils.read_raw_data(
-         fp, shape=(Nr, Nx, Ny), dtype=np.dtype('>f4'))
-
-    # Absolute salinity
-    fp = "bin_init_SA_"+str(Nx)+"x"+str(Ny)+"x"+str(Nr)+'_'+str(dr)+".bin"
-    SA = xmitgcm.utils.read_raw_data(
-         fp, shape=(Nr, Nx, Ny), dtype=np.dtype('>f4'))
-
-    # Initial profiles
-    if dr == "variable":
-        zcoord = run_ctc(Nr=Nr)
-    else:  # Else, depths should be at the mid points of the cells
-        zcoord = np.arange((-1)*(dr/2), (-1)*(Nr)*dr-(dr/2), (-1)*dr)
-
-    ax3.plot(pt[:, int(Nx/2), int(Ny/2)], zcoord, c='k')
-    ax3.set_title("Pot. temp., \n"+r"$\theta$"+" ($℃$)", fontsize=12)
-    ax3.set_xlabel("")
-    ax3.set_ylabel("")
-
-    ax4.plot(SA[:, int(Nx/2), int(Ny/2)], zcoord, c='k')
-    ax4.set_xlabel("")
-    ax4.set_ylabel("")
-    ax4.set_title("Abs. sal.\n($g$ $kg^{-1}$)", fontsize=12)
-
-    CT = gsw.CT_from_pt(SA[:, int(Nx/2), int(Ny/2)],
-                        pt[:, int(Nx/2), int(Ny/2)])
-    ax5.plot(gsw.sigma0(SA[:, int(Nx/2), int(Ny/2)], CT), zcoord, c='k')
-    ax5.set_title(("Pot. dens., \n"+r"$\sigma_0$"+" ($kg$ $m^{-3}$)"),
-                  fontsize=12)
-    ax5.set_xlabel("")
-
-    sl = slice(dt(2021, 9, 12, 12), dt(2021, 9, 13, 12))
-    da = ds['pt'].sel(time=sl).mean('time').sel(depth=[-50, -125, -220])
-    ax3.scatter(da.values, da['depth'], c='k')
-    da = ds['SA'].sel(time=sl).mean('time').sel(depth=[-50, -125, -220])
-    ax4.scatter(da.values, da['depth'], c='k')
-    ds['sigma0'] = gsw.sigma0(ds['SA'], ds['CT'])
-    da = ds['sigma0'].sel(time=sl).mean('time').sel(depth=[-50, -125, -220])
-    ax5.scatter(da.values, da['depth'], c='k')
-
-    for ax in [ax3, ax4, ax5]:
-        ax.set_yticks([0, -50, -125, -220, -396])
-        ax.set_yticklabels(['', '', '', '', ''])
-        ax.set_ylim(-396, 0)
-        # ax.xaxis.tick_top()
-    ax3.set_yticklabels(['0 m', '50 m', '125 m', '220 m', '396 m'])
-    for ax in [ax1, ax2, ax3, ax4, ax5]:
-        ax.tick_params(axis='both', labelsize=9)
-    for ax in [ax1, ax2]:
-        ax.set_xticks([0, 24])
-        ax.set_xticklabels(["Sep 13,\n12:00", "Sep 14\n12:00"])
-
-    ax3.set_xlim(-2.25, 1.3)
-    ax4.set_xlim(34.5, 34.95)
-    ax5.set_xlim(27.74, 27.84)
-
-    plt.subplots_adjust(hspace=0.4, wspace=0.3, bottom=0.18, top=0.78)
-    plt.savefig("science_week_forcings.svg", transparent=True)
-
-
 if __name__ == "__main__":
 
-    Nx, Ny, Nr, dx, dr, lead_width, i = 33, 594, 99, 4, 'variable', 100, "121_3"
+    Nx, Ny, Nr, dx, dr, lead_width, i = 33, 594, 99, 4, 'variable', 100, "149"
     forcing_time, integration_time, lead_position = 24, 72, 'centre'
     stefan_coeff, deltaT, Qforc = 0.037, 17.15, 200
+    #ds = mtsa.open_mooring_data_correctedSept2026()
     ds = mtsa.open_mooring_data()
     ds = mtsa.correct_mooring_salinities(ds)
     ds = mtsa.append_gsw_vars(ds)
@@ -555,4 +461,3 @@ if __name__ == "__main__":
                  deltaT, integration_time, lead_position)
     plot_initial_conditions(Nx, Ny, Nr, dr, lead_width, i, stefan_coeff,
                             integration_time)
-    # science_week_forcing(ds, Nx, Ny, Nr, dr, lead_width, i, stefan_coeff)
