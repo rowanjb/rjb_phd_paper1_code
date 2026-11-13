@@ -191,13 +191,17 @@ def plot_mooring_atm_and_ice():
         ds_ense['t2m_mooring'].min('number'),
         ds_ense['t2m_mooring'].max('number'),
         color=(88/256, 134/256, 180/266),
-        alpha=0.25)
+        alpha=0.25,
+        edgecolor='none',
+        zorder=10)
     ax2.fill_between(
         ds_ense['valid_time'],
         ds_ense['wind_mooring'].min('number'),
         ds_ense['wind_mooring'].max('number'),
         color=(88/256, 134/256, 180/266),
-        alpha=0.25)
+        alpha=0.25,
+        edgecolor='none',
+        zorder=10)
 
     # Uncomment to verify local mins and maxes
     print("Daily wind during week from 7th to 13th inclusive:")
