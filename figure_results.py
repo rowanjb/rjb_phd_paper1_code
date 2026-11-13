@@ -199,7 +199,7 @@ def results(runid, z_ent, tb):
         ax.set_xlabel('')
         ax.set_yticks([-396, -220, -125, -50, 0])
         ax.set_yticklabels([])
-        ax.grid(axis='y')
+        ax.grid()#axis='y')
         ax.set_title('')
         ax.tick_params(axis='both', labelsize=8)
     ax1.set_yticklabels(['396 m', '220 m', '125 m', '50 m', '0 m'])
