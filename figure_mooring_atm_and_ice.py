@@ -86,10 +86,13 @@ def plot_mooring_atm_and_ice():
         dir_fp = f.readlines()[0][:-1]
     file_temp = '/ERA5_mooring/ERA5_mooring_t2m_sp.nc'
     file_wind = '/ERA5_mooring/ERA5_mooring_u10_v10.nc'
+    file_ense = '/ERA5_mooring/ERA5_mooring_ensemble.nc'
     file_fp_temp = dir_fp + file_temp
     file_fp_wind = dir_fp + file_wind
+    file_fp_ense = dir_fp + file_ense
     ds_temp = xr.open_dataset(file_fp_temp)
     ds_wind = xr.open_dataset(file_fp_wind)
+    ds_ense = xr.open_dataset(file_fp_ense)
 
     # Open the AWI ice portal sea ice data
     # Was previously pre-processed using Python
@@ -121,6 +124,14 @@ def plot_mooring_atm_and_ice():
     northward_wind = ds_wind['v10'].interp(
         longitude=-27.0048, latitude=-69.0005)
     wind = (eastward_wind**2 + northward_wind**2)**0.5
+
+    # Repeat for the ensemble spread
+    ds_ense['t2m_mooring'] = ds_ense['t2m'].interp(longitude=-27.0048, latitude=-69.0005)-273.15
+    ds_ense['u10_mooring'] = ds_ense['u10'].interp(
+        longitude=-27.0048, latitude=-69.0005)
+    ds_ense['v10_mooring'] = ds_ense['v10'].interp(
+        longitude=-27.0048, latitude=-69.0005)
+    ds_ense['wind_mooring'] = (ds_ense['v10_mooring']**2 + ds_ense['u10_mooring']**2)**0.5
 
     # Plotting
     cm = 1/2.54  # Inches to centimeters
@@ -173,12 +184,34 @@ def plot_mooring_atm_and_ice():
     wind_plot.plot(ax=ax2, c='k', zorder=100, lw=1)
     da_si.plot(ax=ax7, c='k', zorder=100, lw=1)
 
-    # Uncommet to verify local mins and maxes
+    # Add the ensemble spread
+    ds_ense = ds_ense.resample(valid_time="d").mean()
+    ax1.fill_between(
+        ds_ense['valid_time'],
+        ds_ense['t2m_mooring'].min('number'),
+        ds_ense['t2m_mooring'].max('number'),
+        color=(88/256, 134/256, 180/266),
+        alpha=0.25)
+    ax2.fill_between(
+        ds_ense['valid_time'],
+        ds_ense['wind_mooring'].min('number'),
+        ds_ense['wind_mooring'].max('number'),
+        color=(88/256, 134/256, 180/266),
+        alpha=0.25)
+
+    # Uncomment to verify local mins and maxes
+    print("Daily wind during week from 7th to 13th inclusive:")
     print(wind_plot.sel(
-        valid_time=slice("2021-09-09", "2021-09-11")).to_numpy())
+        valid_time=slice("2021-09-07", "2021-09-13")).to_numpy())
+    print("Mean wind during week from 7th to 13th inclusive:")
     print(wind_plot.sel(
-        valid_time=slice("2021-09-09", "2021-09-11"))['valid_time'].to_numpy())
-    quit()
+        valid_time=slice("2021-09-07", "2021-09-13")).mean().to_numpy())
+    print("Dates:")
+    print(wind_plot.sel(
+        valid_time=slice("2021-09-07", "2021-09-13"))['valid_time'].to_numpy())
+    print("Mean wind during 2021:")
+    print(wind_plot.sel(
+        valid_time=slice("2021-01-01", "2021-12-31")).mean().to_numpy())
 
     # Control spines
     for ax in [ax1, ax2, ax7]:
@@ -201,7 +234,7 @@ def plot_mooring_atm_and_ice():
         -0.15, 0.6, '(d) 2 m air\ntemp. ($℃$)', fontsize=8,
         transform=ax1.transAxes, va='top', ha='center')
     ax2.text(
-        -0.15, 0.6, '(e) 10 m air\nspeed (m s$^{-1}$)', fontsize=8,
+        -0.15, 0.6, '(e) 10 m wind\nspeed (m s$^{-1}$)', fontsize=8,
         transform=ax2.transAxes, va='top', ha='center')
     ax7.text(
         -0.15, 0.6, '(f) Sea ice\nconc. (%)', fontsize=8,
