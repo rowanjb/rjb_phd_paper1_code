@@ -45,11 +45,11 @@ def results(runid, z_ent, tb):
     # Initialise the plot
     cm = 1/2.54  # Inches to centimeters (since mpl uses inches)
     layout = [
-        ['a1', 'a1', 'a2', 'a2', 'a3', 'a3', 'a4', 'a4', '.',  '.',  '.',  '.'],
-        ['a1', 'a1', 'a2', 'a2', 'a3', 'a3', 'a4', 'a4', '.', 'a5', 'a5', 'a5'],
-        ['a1', 'a1', 'a2', 'a2', 'a3', 'a3', 'a4', 'a4', '.', 'a5', 'a5', 'a5'],
-        ['a1', 'a1', 'a2', 'a2', 'a3', 'a3', 'a4', 'a4', '.', 'a5', 'a5', 'a5'],
-        ['a1', 'a1', 'a2', 'a2', 'a3', 'a3', 'a4', 'a4', '.',  '.',  '.',  '.']]
+        ['a3', 'a3', 'a4', 'a4', 'a1', 'a1', 'a2', 'a2', '.',  '.',  '.',  '.'],
+        ['a3', 'a3', 'a4', 'a4', 'a1', 'a1', 'a2', 'a2', '.', 'a5', 'a5', 'a5'],
+        ['a3', 'a3', 'a4', 'a4', 'a1', 'a1', 'a2', 'a2', '.', 'a5', 'a5', 'a5'],
+        ['a3', 'a3', 'a4', 'a4', 'a1', 'a1', 'a2', 'a2', '.', 'a5', 'a5', 'a5'],
+        ['a3', 'a3', 'a4', 'a4', 'a1', 'a1', 'a2', 'a2', '.',  '.',  '.',  '.']]
     fig, axes = plt.subplot_mosaic(layout)
     ax1, ax2, ax3 = axes['a1'], axes['a2'], axes['a3']
     ax4, ax5 = axes['a4'], axes['a5']
@@ -202,7 +202,7 @@ def results(runid, z_ent, tb):
         ax.grid()#axis='y')
         ax.set_title('')
         ax.tick_params(axis='both', labelsize=8)
-    ax1.set_yticklabels(['396 m', '220 m', '125 m', '50 m', '0 m'])
+    ax3.set_yticklabels(['396 m', '220 m', '125 m', '50 m', '0 m'])
     ax3.set_xticks([-0.3, 0, 0.3])
     ax4.set_xticks([0, 250, 500])
 
@@ -216,15 +216,15 @@ def results(runid, z_ent, tb):
     ax5.set_xticks([12, 24, 36, 48, 60])
 
     # Adding words etc
-    ax1.set_title("(a) Absolute\nsalinity", fontsize=8)
+    ax1.set_title("(c) Absolute\nsalinity", fontsize=8)
     ax1.set_xlabel("g kg$^{-1}$", fontsize=8)
-    ax2.set_title("(b) Potential\ntemperature, "+r"$\theta$", fontsize=8)
+    ax2.set_title("(d) Potential\ntemperature, "+r"$\theta$", fontsize=8)
     ax2.set_xlabel("℃", fontsize=8)
     ax3.set_title(
-        "(c) Heat anomaly,\n"+r"$HC_{24\ \mathrm{h}}-HC_{0\ \mathrm{h}}$",
+        "(a) Heat anomaly,\n"+r"$HC_{24\ \mathrm{h}}-HC_{0\ \mathrm{h}}$",
         fontsize=8)
     ax3.set_xlabel("TJ m$^{-1}$", fontsize=8)
-    ax4.set_title("(d) Mean vert.\nheat flux", fontsize=8)
+    ax4.set_title("(b) Mean vert.\nheat flux", fontsize=8)
     ax4.set_xlabel("W m$^{-2}$", fontsize=8)
     ax5.set_title("(e) Entrainment\nheat flux at 50 m", fontsize=8)
     ax5.set_xlabel("Model time (h)", fontsize=8)
@@ -251,7 +251,7 @@ def results(runid, z_ent, tb):
 
     # Add entrainment heat annotation
     ax2.text(
-        0.01, 0.5, "Thermal\nbarrier =\n" + str(tb) + "\nMJ m$^{-2}$",
+        0.01, 0.5, "Theoretical\nheat\nentrainment\n= " + str(tb) + "\nMJ m$^{-2}$",
         transform=ax2.transAxes, fontsize=8, color='red')
 
     plt.subplots_adjust(
