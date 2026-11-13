@@ -205,12 +205,20 @@ def plot_model_evaluation_time_series():
     ax7.tick_params(axis='x', rotation=0)
     ax7.set_xlabel("Simulation", fontsize=8)
 
+    # Shift ylims to aboid words overlapping data
+    ax1.set_ylim(0, 0.023)
+    ax2.set_ylim(-0.0005, 0.1)
+    ax3.set_ylim(-0.005, 0.09)
+    ax4.set_ylim(-0.05, 1)
+    ax5.set_ylim(-0.0005, 0.026)
+    ax6.set_ylim(-0.01, 0.16)
+
     # Add panel letters and titles
     ax1.set_title("Conservative temperature error (℃)", fontsize=8)
     ax2.set_title("Absolute salinity error (g kg$^{-1}$)", fontsize=8)
     def add_title(ax, title):
         ax.text(
-            0.5, 0.9, title, transform=ax.transAxes, fontsize=8, va='top',
+            0.5, 0.92, title, transform=ax.transAxes, fontsize=8, va='top',
             ha='center', bbox=dict(facecolor='white', edgecolor='none',
             boxstyle='round,pad=0.1', alpha=0.5))
     add_title(ax1, '(a) 50 m sensor')
