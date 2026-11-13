@@ -175,7 +175,7 @@ def plot_model_evaluation_time_series():
     for bar in ax7.patches:
         height = bar.get_height()
         ax7.text(
-            bar.get_x() + bar.get_width()/2 + 0.01,
+            bar.get_x() + bar.get_width()/2 + 0.04,
             height/2,                 # middle of the bar
             f'{height:.3f}',
             fontsize=8,
@@ -206,11 +206,11 @@ def plot_model_evaluation_time_series():
     ax7.set_xlabel("Simulation", fontsize=8)
 
     # Shift ylims to aboid words overlapping data
-    ax1.set_ylim(0, 0.023)
-    ax2.set_ylim(-0.0005, 0.1)
-    ax3.set_ylim(-0.005, 0.09)
+    ax1.set_ylim(0, 0.021)
+    ax2.set_ylim(-0.004, 0.09)
+    ax3.set_ylim(-0.005, 0.085)
     ax4.set_ylim(-0.05, 1)
-    ax5.set_ylim(-0.0005, 0.026)
+    ax5.set_ylim(-0.001, 0.024)
     ax6.set_ylim(-0.01, 0.16)
 
     # Add panel letters and titles
