@@ -226,7 +226,7 @@ def results(runid, z_ent, tb):
     ax3.set_xlabel("TJ m$^{-1}$", fontsize=8)
     ax4.set_title("(b) Mean vert.\nheat flux", fontsize=8)
     ax4.set_xlabel("W m$^{-2}$", fontsize=8)
-    ax5.set_title("(e) Entrainment\nheat flux at 50 m", fontsize=8)
+    ax5.set_title("(e) Vertical\nheat flux at 50 m", fontsize=8)
     ax5.set_xlabel("Model time (h)", fontsize=8)
     ax5.set_ylabel("W m$^{-2}$", fontsize=8, labelpad=0)
 
