@@ -1,8 +1,6 @@
-# rjb_phd_paper1_code
-Code relating to "Shallow Convective Plumes in the Southern Ocean Drive Deep Ocean Heat Release".
+## Code relating to "Shallow Convective Plumes in the Southern Ocean Drive Deep Ocean Heat Release"
 
----------------------------------
-## Directory contents
+#### Directory contents
  - analysis_model_heat_entrainment.py : Estimating heat entrainment in our simulations
  - analysis_mooring_atm_and_ice.py : Evaluating atmospheric and sea ice conditions at the mooring
  - analysis_mooring_time_series.py : Opening and processes the mooring time data
