@@ -7,9 +7,9 @@ __pycache__/
 *.svg
 *.pdf
 *.nc
-*.bin
 *.csv
 
 old_figs_and_scripts/*
 binaries_v2/*
+binaries/*
 explore_init_conds.ipynb

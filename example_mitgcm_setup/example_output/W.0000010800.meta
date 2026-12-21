@@ -1,0 +1,9 @@
+ nDims = [   3 ];
+ dimList = [
+   594,    1,  594,
+    33,    1,   33,
+    99,    1,   99
+ ];
+ dataprec = [ 'float32' ];
+ nrecords = [          1 ];
+ timeStepNumber = [      10800 ];

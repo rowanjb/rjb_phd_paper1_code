@@ -1,0 +1,15 @@
+ nDims = [   3 ];
+ dimList = [
+   594,    1,  594,
+    33,    1,   33,
+    99,    1,   99
+ ];
+ dataprec = [ 'float32' ];
+ nrecords = [          6 ];
+ timeStepNumber = [      10800 ];
+ timeInterval = [  3.600000000000E+04  4.320000000000E+04 ];
+ missingValue = [ -9.99000000000000E+02 ];
+ nFlds = [    6 ];
+ fldList = {
+ 'UVEL    ' 'VVEL    ' 'WVEL    ' 'THETA   ' 'PHIHYD  ' 'PHI_NH  '
+ };

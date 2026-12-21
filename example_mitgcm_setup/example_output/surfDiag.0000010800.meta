@@ -1,0 +1,14 @@
+ nDims = [   2 ];
+ dimList = [
+   594,    1,  594,
+    33,    1,   33
+ ];
+ dataprec = [ 'float64' ];
+ nrecords = [          4 ];
+ timeStepNumber = [      10800 ];
+ timeInterval = [  3.600000000000E+04  4.320000000000E+04 ];
+ missingValue = [ -9.99000000000000E+02 ];
+ nFlds = [    4 ];
+ fldList = {
+ 'ETAN    ' 'TFLUX   ' 'SFLUX   ' 'oceTAUX '
+ };
