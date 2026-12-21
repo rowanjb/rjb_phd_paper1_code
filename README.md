@@ -17,3 +17,7 @@
  - figure_supp_results_1.py : Sensitivity analysis based on vertical heat anomaly
  - figure_supp_results_2.py : Sensitivity analysis based on vertical heat flux
  - make_relax_mask.py : Creates relaxation masks for the RBCS package
+ - example_mitgcm_setup : See below
+
+#### Model output reproducibility
+The source code for the MITgcm is available at https://doi.org/10.5281/zenodo.1409237. We used checkpoint 69a. All simulations can be reproduced using input binary files generated with experimental_design.py and associated variables from the manuscript. Our model setup was built off the deep convection verification setup ("verification/tutorial_deep_convection") with customisations applied to the /code and /input directories. Examples of these customisations for simulation S1 are provided in the directory "example_mitgcm_setup". Example output for a select few timesteps are provided for verification purposes in "example_mitgcm_setup/example_output/".
