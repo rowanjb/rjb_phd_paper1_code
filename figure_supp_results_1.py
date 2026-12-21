@@ -1,4 +1,4 @@
-# Script for giving an overview of the key results form the simulations
+# Script for giving an overview of the key results from the simulations
 
 import f90nml
 import numpy as np
