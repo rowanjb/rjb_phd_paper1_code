@@ -1,5 +1,5 @@
 # rjb_phd_paper1_code
-Code directly relating to my 1st PhD paper.
+Code relating to "Shallow Convective Plumes in the Southern Ocean Drive Deep Ocean Heat Release".
 
 ---------------------------------
 ## Directory contents
