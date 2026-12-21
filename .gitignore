@@ -8,6 +8,7 @@ __pycache__/
 *.pdf
 *.nc
 *.bin
+*.csv
 
 old_figs_and_scripts/*
 binaries_v2/*
