@@ -3,20 +3,19 @@ Code relating to "Shallow Convective Plumes in the Southern Ocean Drive Deep Oce
 
 ---------------------------------
 ## Directory contents
- - mooring_atm_and_ice_analyses.py : Analysis and plotting of atmospheric and sea ice conditions at the mooring
- - mooring_time_series_analyses.py : Analysis and plotting of time series data from the mooring itself
+ - analysis_model_heat_entrainment.py : Estimating heat entrainment in our simulations
+ - analysis_mooring_atm_and_ice.py : Evaluating atmospheric and sea ice conditions at the mooring
+ - analysis_mooring_time_series.py : Opening and processes the mooring time data
  - cds_request.py : For accessing Copernicus (ERA5) data
- - More to come!
-
----------------------------------
-## Data overview 
-
-All datasets are all stored elsewhere in other directories. These include:
- - ERA5 and AWI Sea Ice Portal data;
- - Mooring time series data; and
- - Model code and output (cloned from the official MITgcm repo in late 2024).
-
-Data history:
- - Sea ice data was accessed from AWI's HTTPS server at https://data.meereisportal.de/data/iup/hdf/s/. If this doesn't work, it can also be accessed from the IUP's server at https://data.seaice.uni-bremen.de/amsr2/. 
- - ERA5 data was accessed using the CDS API client Python package. See `cds_request.py` for example usage.
- - The mooring time series was provided by Markus Janout.
+ - cell_thickness_calculator.py : Parametrically define model cell thicknesses
+ - experimental_design.py : Preparing an MITgcm experiment
+ - figure_data_processing.py : Illustrate the WOA data processing
+ - figure_model_eval_1.py : Compare the mooring to the model
+ - figure_model_eval_2.py : Compare the mooring to the model
+ - figure_model_overview.py : Overview of the model setup
+ - figure_mooring_atm_and_ice.py : Overview of atmospheric and sea ice conditions
+ - figure_mooring.py : Overview of mooring data
+ - figure_results.py : Overview of key model results
+ - figure_supp_results_1.py : Sensitivity analysis based on vertical heat anomaly
+ - figure_supp_results_2.py : Sensitivity analysis based on vertical heat flux
+ - make_relax_mask.py : Creates relaxation masks for the RBCS package
