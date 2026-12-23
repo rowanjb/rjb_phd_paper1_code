@@ -13,3 +13,4 @@ old_figs_and_scripts/*
 binaries_v2/*
 binaries/*
 explore_init_conds.ipynb
+.vscode/*
